@@ -1,4 +1,4 @@
-The US federal deficit reached $2.0 trillion in fiscal 2026, the most outside the pandemic years of 2020 ($3.1 trillion) and 2021 ($2.8 trillion), as outlays of $7.4 trillion outran receipts of $5.4 trillion. The new fiscal year began worse: October 2026 alone ran a deficit of $404 billion, the largest October in the series. This dataset gives federal receipts, outlays and the deficit each month since October 2013, from the Monthly Treasury Statement.
+The US federal deficit reached $2.0 trillion in fiscal 2026, the most outside the pandemic years of 2020 ($3.1 trillion) and 2021 ($2.8 trillion), as outlays of $7.4 trillion outran receipts of $5.4 trillion. October 2026 alone ran a deficit of $404 billion, the largest October in the series, though partly because November's payments were made early (1 November was a Sunday); October and November together were below the year before. This dataset gives federal receipts, outlays and the deficit each month since October 2013, from the Monthly Treasury Statement.
 
 ## What stands out
 
