@@ -1,0 +1,146 @@
+{
+  "name": "us-federal-deficit-monthly",
+  "title": "US Federal Receipts, Outlays and Deficit by Month since 2013",
+  "description": "The US federal deficit reached $2.0 trillion in fiscal 2026, the most outside the pandemic years of 2020 and 2021, as outlays of $7.4 trillion outran receipts of $5.4 trillion; October 2026 alone ran a $404 billion deficit. Federal receipts, outlays and the deficit each month since October 2013, from the Monthly Treasury Statement. Updated monthly.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://fiscaldata.treasury.gov/about-us/",
+      "title": "Public domain: a work of the US federal government (US Department of the Treasury, Bureau of the Fiscal Service)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Treasury, Bureau of the Fiscal Service, Monthly Treasury Statement, Table 1: Summary of Receipts, Outlays, and the Deficit/Surplus",
+      "path": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/summary-of-receipts-outlays-and-the-deficit-surplus-of-the-u-s-government"
+    },
+    {
+      "title": "Fiscal Data API, mts_table_1",
+      "path": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "deficit-monthly",
+      "path": "data/deficit-monthly.csv",
+      "title": "US federal receipts, outlays and deficit by month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Calendar month, YYYY-MM."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "description": "Federal fiscal year (October to September; fiscal 2026 ran from October 2025 to September 2026)."
+          },
+          {
+            "name": "receipts",
+            "type": "integer",
+            "description": "Federal receipts in the month, millions of US dollars."
+          },
+          {
+            "name": "outlays",
+            "type": "integer",
+            "description": "Federal outlays in the month, millions of US dollars."
+          },
+          {
+            "name": "deficit",
+            "type": "integer",
+            "description": "Deficit (outlays minus receipts), millions of US dollars; negative values are surpluses."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "fiscal-years",
+      "title": "The US deficit reached $2 trillion in fiscal 2026, the most outside the pandemic years",
+      "description": "US federal deficit by fiscal year (October to September), trillions of US dollars, summed from the Monthly Treasury Statement, complete fiscal years since 2014.",
+      "resources": [
+        "deficit-monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "deficit",
+                "as": "d"
+              },
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "fiscal_year"
+            ]
+          },
+          {
+            "filter": "datum.n == 12"
+          },
+          {
+            "calculate": "datum.d / 1e6",
+            "as": "tn"
+          },
+          {
+            "calculate": "'' + datum.fiscal_year",
+            "as": "FY"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "FY",
+            "type": "ordinal",
+            "axis": {
+              "title": "Fiscal year",
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "tn",
+            "type": "quantitative",
+            "axis": {
+              "title": "Deficit (trillions of dollars)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "FY",
+              "title": "Fiscal year"
+            },
+            {
+              "field": "tn",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "$ trillion"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
