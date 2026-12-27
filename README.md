@@ -2,7 +2,7 @@ The US federal deficit reached $2.0 trillion in fiscal 2026, the most outside th
 
 ## What stands out
 
-- **The deficit has quadrupled since 2015**, from $440 billion to $2.0 trillion a year.
+- **The deficit is more than four times its 2015 low**: $440 billion then, $2.0 trillion in fiscal 2026. In between it peaked at $3.1 trillion in 2020 and fell back to $1.4 trillion in 2022.
 - **The biggest monthly deficit was June 2020**, $864 billion, at the height of pandemic spending.
 - **April usually brings a surplus**, when income taxes are due: $308 billion in April 2022, the largest in the series.
 
